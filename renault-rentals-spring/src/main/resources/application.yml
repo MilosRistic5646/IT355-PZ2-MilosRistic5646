@@ -1,0 +1,27 @@
+server:
+  port: 4000
+
+spring:
+  data:
+    mongodb:
+      # Set via env: SPRING_DATA_MONGODB_URI=mongodb://localhost:27017/renault_rentals
+      uri: ${SPRING_DATA_MONGODB_URI:mongodb://127.0.0.1:27017/renault_rentals}
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+
+logging:
+  level:
+    org.springframework.security: INFO
+    org.springframework.web: INFO
+
+app:
+  jwt-secret: ${APP_JWT_SECRET:dev-secret-change-me}
+  jwt-expires: ${APP_JWT_EXPIRES:PT168H}  # 7 days in ISO-8601 duration
+  slike-dir: ${APP_SLIKE_DIR:./slike}
+  uploads-dir: ${APP_UPLOADS_DIR:./uploads}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
